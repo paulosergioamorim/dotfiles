@@ -28,6 +28,10 @@ alias grep="grep --color=auto"
 
 export PATH=$HOME/.local/bin:$PATH
 
+# go
+export PATH="$PATH:$(go env GOPATH)/bin"
+# go end
+
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # this loads nvm
 
