@@ -1,3 +1,6 @@
+# sort projects by use, and count the ones opened with toca
+zoxide = true
+
 # windows of new sessions
 windows = [
   { name = "nvim", run = "nvim" },
