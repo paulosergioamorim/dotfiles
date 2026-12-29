@@ -118,14 +118,14 @@ button:hover {
     font-weight: 600;
 }
 
-#battery {
-    background-color: #ffffff;
-    color: #000000;
+#battery.warning {
+    background: transparent; /* the GTK theme sets a light one */
+    color: #f1c40f;
 }
 
 #battery.charging, #battery.plugged {
-    color: #ffffff;
-    background-color: #26A65B;
+    background: transparent;
+    color: #2ecc71;
 }
 
 @keyframes blink {
@@ -165,26 +165,12 @@ label:focus {
     background-color: #964B00;
 }
 
-#backlight {
-    background-color: #90b1b1;
-}
-
-#network {
-    /* background-color: #2980b9; */
-}
-
 #network.disconnected {
     background-color: #f53c3c;
 }
 
-#pulseaudio {
-    /* background-color: #f1c40f; */
-    /* color: #000000; */
-}
-
 #pulseaudio.muted {
-    background-color: #90b1b1;
-    color: #2a5c45;
+    color: #7f8c8d;
 }
 
 #wireplumber {
@@ -202,10 +188,6 @@ label:focus {
 
 #temperature.critical {
     background-color: #eb4d4b;
-}
-
-#tray {
-    background-color: #2980b9;
 }
 
 #tray > .passive {
@@ -252,9 +234,8 @@ label:focus {
 }
 
 #keyboard-state {
-    background: #97e1ad;
-    color: #000000;
-    padding: 0 0px;
+    color: #7f8c8d;
+    padding: 0;
     margin: 0 5px;
     min-width: 16px;
 }
@@ -264,7 +245,7 @@ label:focus {
 }
 
 #keyboard-state > label.locked {
-    background: rgba(0, 0, 0, 0.2);
+    color: #ffffff;
 }
 
 #scratchpad {
