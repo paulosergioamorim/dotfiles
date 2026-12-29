@@ -32,8 +32,8 @@ Install the dependencies:
 
 ```sh
 sudo pacman -S --needed git make stow \
-    sway swayidle swaylock waybar wofi kitty kwallet \
-    grim slurp wl-clipboard brightnessctl libpulse pavucontrol \
+    sway swayidle swaylock waybar wofi kitty mako kwallet polkit-kde-agent \
+    grim slurp wl-clipboard brightnessctl libpulse wireplumber playerctl pavucontrol \
     zsh tmux vim neovim fzf zoxide yazi go \
     otf-font-awesome ttf-jetbrains-mono-nerd
 ```
@@ -73,6 +73,8 @@ stow -D kitty
 | `Super+Enter` | Open kitty |
 | `Super+d` | Open wofi |
 | `Super+Shift+q` | Close window |
+| `Super+Escape` | Lock the screen |
+| `Super+Shift+e` | Exit Sway, with confirmation |
 | `Super+h/j/k/l` | Move focus |
 | `Super+Shift+h/j/k/l` | Move window |
 | `Super+r` | Resize mode |
