@@ -46,31 +46,31 @@ button {
 /* https://github.com/Alexays/Waybar/wiki/FAQ#the-workspace-buttons-have-a-strange-hover-effect */
 button:hover {
     background: inherit;
-    box-shadow: inset 0 -3px #ffffff;
+    box-shadow: inset 0 -2px #555555;
 }
 
 #workspaces button {
     padding: 0 10px;
     background-color: transparent;
-    color: #ffffff;
+    color: #7f8c8d;
 }
 
 #workspaces button:hover {
-    background: rgba(0, 0, 0, 0.2);
+    background: transparent;
 }
 
 #workspaces button.focused, #workspaces button.active {
-    background-color: #64727D;
-    box-shadow: inset 0 -3px #ffffff;
+    color: #ffffff;
+    box-shadow: inset 0 -2px #ffffff;
 }
 
 #workspaces button.urgent {
-    background-color: #eb4d4b;
+    color: #f53c3c;
+    box-shadow: inset 0 -2px #f53c3c;
 }
 
 #mode {
-    background-color: #64727D;
-    box-shadow: inset 0 -3px #ffffff;
+    box-shadow: inset 0 -2px #f1c40f;
 }
 
 #clock,
@@ -88,7 +88,8 @@ button:hover {
 #idle_inhibitor,
 #scratchpad,
 #mpd {
-    padding: 0 10px;
+    padding: 0 6px;
+    margin: 0 3px;
     color: #ffffff;
 }
 
@@ -108,9 +109,34 @@ button:hover {
 }
 
 #clock {
-    /* background-color: #64727D; */
     font-size: 14px;
     font-weight: 600;
+    box-shadow: inset 0 -2px #ffffff;
+}
+
+#cpu,
+#memory,
+#pulseaudio,
+#network,
+#backlight,
+#battery {
+    box-shadow: inset 0 -2px #555555;
+}
+
+/* States color the underline too */
+#cpu.warning,
+#cpu.critical,
+#memory.warning,
+#memory.critical,
+#network.disconnected,
+#battery.warning,
+#battery.charging,
+#battery.plugged {
+    box-shadow: inset 0 -2px currentColor;
+}
+
+#window {
+    color: #7f8c8d;
 }
 
 #battery.warning {
@@ -142,7 +168,7 @@ button:hover {
 }
 
 label:focus {
-    background-color: #000000;
+    background-color: transparent;
 }
 
 #cpu.warning,
@@ -153,7 +179,8 @@ label:focus {
 
 #cpu.critical,
 #memory.critical {
-    background-color: #f53c3c;
+    background: transparent;
+    color: #f53c3c;
 }
 
 #disk {
@@ -161,7 +188,8 @@ label:focus {
 }
 
 #network.disconnected {
-    background-color: #f53c3c;
+    background: transparent;
+    color: #f53c3c;
 }
 
 #pulseaudio.muted {
