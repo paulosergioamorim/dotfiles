@@ -66,7 +66,9 @@ stow -D kitty
 
 ## Keybindings
 
-`Super` is the Sway modifier.
+### Sway
+
+`Super` is the modifier.
 
 | Keys | Action |
 | --- | --- |
@@ -80,6 +82,19 @@ stow -D kitty
 | `Super+r` | Resize mode |
 | `Super+p`, then `u` / `i` | Screenshot the screen to file / clipboard |
 | `Super+p`, then `o` / `p` | Screenshot a region to file / clipboard |
+
+### tmux
+
+The prefix is `Ctrl+Space`.
+
+| Keys | Action |
+| --- | --- |
+| `prefix`, then `"` / `%` | Split below / to the right |
+| `prefix`, then `h/j/k/l` | Move focus |
+| `prefix`, then `H/J/K/L` | Resize pane |
+| `prefix`, then `Backspace` | Last session |
+| `prefix`, then `[` | Copy mode: `v` selects, `Ctrl+v` toggles block, `y` copies, `_` goes to the first non-blank |
+| `prefix`, then `r` | Reload the config |
 
 ## Shell functions
 
