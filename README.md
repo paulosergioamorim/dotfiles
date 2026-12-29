@@ -35,7 +35,7 @@ sudo pacman -S --needed git make stow \
     sway swayidle swaylock waybar wofi kitty mako kwallet polkit-kde-agent \
     grim slurp wl-clipboard brightnessctl libpulse wireplumber playerctl pavucontrol btop \
     zsh tmux vim neovim fzf zoxide yazi go \
-    otf-font-awesome ttf-jetbrains-mono-nerd
+    ttf-jetbrains-mono-nerd
 ```
 
 Optional: `clang` (clang-format), `ghc` (GHCi), `discord` and `pnpm`.
