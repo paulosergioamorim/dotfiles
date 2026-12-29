@@ -10,7 +10,7 @@ Each top-level folder is a Stow package that mirrors the layout of `$HOME`.
 | --- | --- | --- |
 | `backgrounds` | `~/backgrounds` | Wallpapers |
 | `clang-format` | `~/.clang-format` | C/C++ style: 4 spaces, 120 columns |
-| `discord` | `~/.config/discord/settings.json` | Skips host updates |
+| `discord` | `~/.config/discord/settings.json` | Skips host updates; copied once by `make`, not linked |
 | `ghci` | `~/.ghci` | Uses Neovim as the editor |
 | `kitty` | `~/.config/kitty` | Terminal |
 | `sway` | `~/.config/sway` | Window manager |
@@ -40,7 +40,8 @@ sudo pacman -S --needed git make stow \
 
 Optional: `clang` (clang-format), `ghc` (GHCi), `discord` and `pnpm`.
 
-Clone into `$HOME` (Stow links into the parent directory) and link everything:
+Clone into `$HOME` (Stow links into the parent directory) and run `make`, which links every package
+and copies the Discord settings if they do not exist yet:
 
 ```sh
 git clone https://github.com/paulosergioamorim/dotfiles.git ~/dotfiles
