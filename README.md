@@ -38,8 +38,7 @@ sudo pacman -S --needed git make stow \
     otf-font-awesome ttf-jetbrains-mono-nerd
 ```
 
-Optional: `clang` (clang-format), `ghc` (GHCi), `discord`, `pnpm` and
-[nvm](https://github.com/nvm-sh/nvm).
+Optional: `clang` (clang-format), `ghc` (GHCi), `discord` and `pnpm`.
 
 Clone into `$HOME` (Stow links into the parent directory) and link everything:
 

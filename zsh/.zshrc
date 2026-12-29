@@ -1,73 +1,64 @@
-export HISTFILE=~/.zsh_history
-export HISTSIZE=5000
-export SAVEHIST=5000
-export PROMPT=" %F{green}%~%f
- $ "
+# --- environment ---
 export EDITOR=nvim
 export PAGER=less
+export PNPM_HOME="$HOME/.local/share/pnpm"
 
+typeset -U path # no duplicate entries
+path=("$PNPM_HOME" "$HOME/.local/bin" $path "$(go env GOPATH)/bin")
+
+# --- history ---
+HISTFILE=~/.zsh_history
+HISTSIZE=50000
+SAVEHIST=50000
+setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_FIND_NO_DUPS HIST_IGNORE_SPACE
+
+# --- options and prompt ---
 bindkey -e # emacs keybind
+setopt AUTO_CD CORRECT
+PROMPT=" %F{green}%~%f
+ $ "
 
-setopt APPEND_HISTORY
-setopt HIST_IGNORE_DUPS
-setopt HIST_FIND_NO_DUPS
-
+# --- completion ---
+eval "$(dircolors -b)"
 autoload -Uz compinit && compinit
-autoload -U colors && colors
-
-zstyle ":completion:*" matcher-list "m:{a-z}={A-Za-z}" 
-zstyle ":completion:*" menu select 
+zstyle ":completion:*" matcher-list "m:{a-z}={A-Za-z}"
+zstyle ":completion:*" menu select
 zstyle ":completion:*" list-colors "${(s.:.)LS_COLORS}"
 
-setopt AUTO_CD 
-setopt CORRECT
-
+# --- aliases ---
 alias ls="ls --color=auto"
 alias ll="ls -larth --color=auto"
 alias grep="grep --color=auto"
 
-export PATH=$HOME/.local/bin:$PATH
-
-# go
-export PATH="$PATH:$(go env GOPATH)/bin"
-# go end
-
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # this loads nvm
-
-# pnpm
-export PNPM_HOME="$HOME/.local/share/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-# pnpm end
-
-# fzf setup
+# --- tools ---
 source <(fzf --zsh)
-
-# zoxide setup
 eval "$(zoxide init zsh)"
 
-# tmux init session
-function t() {
-    if [[ $# -eq 1 ]]; then
-        working_dir=$1
+# --- functions ---
+# open (or resume) a tmux session for a project
+t() {
+    local dir name
+    if (( $# )); then
+        dir=${1:A}
     else
-        working_dir=$(find ~/programs -mindepth 1 -maxdepth 1 -type d | fzf)
+        dir=$(find ~/programs -mindepth 1 -maxdepth 1 -type d | fzf)
     fi
+    [[ -d $dir ]] || return 1
 
-    if [[ -z $working_dir ]]; then
-        return
+    name=${${dir:t}//[.:]/_}
+    if [[ -n $TMUX ]]; then
+        tmux has-session -t "=$name" 2>/dev/null || tmux new -ds "$name" -c "$dir"
+        tmux switch-client -t "=$name"
+    else
+        tmux new -As "$name" -c "$dir"
     fi
-
-    tmux new -As $(basename $working_dir | tr . _) -c $working_dir
 }
 
-function y() {
-	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
-	command yazi "$@" --cwd-file="$tmp"
-	IFS= read -r -d '' cwd < "$tmp"
-	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
-	rm -f -- "$tmp"
+# open yazi and cd to the last visited directory on exit
+y() {
+    local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+    command yazi "$@" --cwd-file="$tmp"
+    IFS= read -r -d '' cwd < "$tmp"
+    [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
+    rm -f -- "$tmp"
 }
