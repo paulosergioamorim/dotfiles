@@ -15,6 +15,7 @@ Each top-level folder is a Stow package that mirrors the layout of `$HOME`.
 | `kitty` | `~/.config/kitty` | Terminal |
 | `sway` | `~/.config/sway` | Window manager |
 | `tmux` | `~/.tmux.conf` | `Ctrl+Space` prefix, vi mode |
+| `toca` | `~/.config/toca` | tmux session picker; new sessions open nvim and lazygit |
 | `vim` | `~/.vimrc` | Minimal Vim config |
 | `waybar` | `~/.config/waybar` | Status bar; `launch.sh` uses `desktop.jsonc` on machines without a battery |
 | `wofi` | `~/.config/wofi` | Launcher |
@@ -34,7 +35,7 @@ Install the dependencies:
 sudo pacman -S --needed git make stow \
     sway swayidle swaylock waybar wofi kitty mako kwallet polkit-kde-agent \
     grim slurp wl-clipboard brightnessctl libpulse wireplumber playerctl pavucontrol btop \
-    zsh tmux vim neovim fzf zoxide yazi go \
+    zsh tmux vim neovim fzf zoxide yazi lazygit go \
     ttf-jetbrains-mono-nerd
 ```
 

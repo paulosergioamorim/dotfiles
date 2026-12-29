@@ -1,0 +1,5 @@
+# windows of new sessions
+windows = [
+  { name = "nvim", run = "nvim" },
+  { name = "lazygit", run = "lazygit" },
+]
