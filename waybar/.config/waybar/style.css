@@ -1,6 +1,7 @@
 * {
     font-family: "JetBrainsMonoNL Nerd Font";
     font-size: 13px;
+    font-weight: 600;
 }
 
 window#waybar {
