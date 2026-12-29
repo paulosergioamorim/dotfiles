@@ -64,11 +64,6 @@ stow kitty
 stow -D kitty
 ```
 
-> [!NOTE]
-> The wallpaper path in `sway/.config/sway/config` and `PNPM_HOME` in
-> `zsh/.zshrc` are hardcoded to `/home/paulosergio`. Change them if your
-> username is different.
-
 ## Keybindings
 
 `Super` is the Sway modifier.
