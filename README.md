@@ -14,7 +14,7 @@ Each top-level folder is a Stow package that mirrors the layout of `$HOME`.
 | `ghci` | `~/.ghci` | Uses Neovim as the editor |
 | `kitty` | `~/.config/kitty` | Terminal |
 | `sway` | `~/.config/sway` | Window manager |
-| `tmux` | `~/.tmux.conf` | `Ctrl+Space` prefix, vi mode, persistent sessions |
+| `tmux` | `~/.tmux.conf` | `Ctrl+Space` prefix, vi mode |
 | `vim` | `~/.vimrc` | Minimal Vim config |
 | `waybar` | `~/.config/waybar` | Status bar; `launch.sh` uses `desktop.jsonc` on machines without a battery |
 | `wofi` | `~/.config/wofi` | Launcher |
@@ -53,15 +53,6 @@ Then get the Neovim config:
 
 ```sh
 git clone -b paulosergio https://github.com/paulosergioamorim/kickstart.nvim.git ~/.config/nvim
-```
-
-And the tmux plugins that save and restore sessions
-([tmux-resurrect](https://github.com/tmux-plugins/tmux-resurrect) and
-[tmux-continuum](https://github.com/tmux-plugins/tmux-continuum)):
-
-```sh
-git clone https://github.com/tmux-plugins/tmux-resurrect.git ~/.tmux/plugins/tmux-resurrect
-git clone https://github.com/tmux-plugins/tmux-continuum.git ~/.tmux/plugins/tmux-continuum
 ```
 
 And [toca](https://github.com/paulosergioamorim/toca), used by the `t` alias:
@@ -110,7 +101,6 @@ The prefix is `Ctrl+Space`.
 | `prefix`, then `Backspace` | Last session |
 | `prefix`, then `[` | Copy mode: `v` selects, `Ctrl+v` toggles block, `y` copies, `_` goes to the first non-blank |
 | `prefix`, then `r` | Reload the config |
-| `prefix`, then `Ctrl+s` / `Ctrl+r` | Save / restore sessions; also automatic, every 5 minutes and on start |
 
 ## Shell aliases and functions
 
