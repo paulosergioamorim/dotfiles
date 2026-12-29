@@ -150,13 +150,15 @@ label:focus {
     background-color: #000000;
 }
 
-#cpu {
-    background-color: #2ecc71;
-    color: #000000;
+#cpu.warning,
+#memory.warning {
+    background: transparent; /* the GTK theme sets a light one */
+    color: #f1c40f;
 }
 
-#memory {
-    background-color: #9b59b6;
+#cpu.critical,
+#memory.critical {
+    background-color: #f53c3c;
 }
 
 #disk {

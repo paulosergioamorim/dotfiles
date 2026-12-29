@@ -4,6 +4,8 @@
 {
     "include": ["~/.config/waybar/config.jsonc"],
     "modules-right": [
+        "cpu",
+        "memory",
         "pulseaudio",
         "network",
         "keyboard-state",
