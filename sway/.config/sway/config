@@ -229,9 +229,8 @@ bindsym $mod+p mode "extra"
     bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
     bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
 
-# pgrep: na incialização
-# pkill: depois da inicialização 
-exec_always (pkill waybar || ! pgrep waybar) && waybar &
+# escolhe a config do waybar conforme a máquina (com ou sem bateria)
+exec_always ~/.config/waybar/launch.sh
 
 # habilitar numlock por padrão
 input type:keyboard xkb_numlock enabled

@@ -16,7 +16,7 @@ Each top-level folder is a Stow package that mirrors the layout of `$HOME`.
 | `sway` | `~/.config/sway` | Window manager |
 | `tmux` | `~/.tmux.conf` | `Ctrl+Space` prefix, vi mode |
 | `vim` | `~/.vimrc` | Minimal Vim config |
-| `waybar` | `~/.config/waybar` | Status bar |
+| `waybar` | `~/.config/waybar` | Status bar; `launch.sh` uses `desktop.jsonc` on machines without a battery |
 | `wofi` | `~/.config/wofi` | Launcher theme |
 | `zsh` | `~/.zshrc`, `~/.zprofile` | Shell; starts Sway on tty1 login |
 

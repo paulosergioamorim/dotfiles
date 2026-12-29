@@ -1,0 +1,12 @@
+// -*- mode: jsonc -*-
+// Used by launch.sh on machines without a battery.
+// Everything not set here comes from config.jsonc.
+{
+    "include": ["~/.config/waybar/config.jsonc"],
+    "modules-right": [
+        "pulseaudio",
+        "network",
+        "keyboard-state",
+        "tray"
+    ]
+}
