@@ -15,7 +15,8 @@ setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_FIND_NO_DUPS HIST_IGNORE_SPACE
 # --- options and prompt ---
 bindkey -e # emacs keybind
 setopt AUTO_CD CORRECT
-PROMPT=" %F{green}%~%f
+# user@host only over SSH
+PROMPT=" ${SSH_CONNECTION:+%n@%m }%F{green}%~%f
  $ "
 
 # --- completion ---
