@@ -1,0 +1,94 @@
+# dotfiles
+
+My Arch Linux + [Sway](https://swaywm.org) setup, managed with [GNU Stow](https://www.gnu.org/software/stow/).
+
+## Packages
+
+Each top-level folder is a Stow package that mirrors the layout of `$HOME`.
+
+| Package | Links to | Description |
+| --- | --- | --- |
+| `backgrounds` | `~/backgrounds` | Wallpapers |
+| `clang-format` | `~/.clang-format` | C/C++ style: 4 spaces, 120 columns |
+| `discord` | `~/.config/discord/settings.json` | Skips host updates |
+| `ghci` | `~/.ghci` | Uses Neovim as the editor |
+| `kitty` | `~/.config/kitty` | Terminal |
+| `sway` | `~/.config/sway` | Window manager |
+| `tmux` | `~/.tmux.conf` | `Ctrl+Space` prefix, vi mode |
+| `vim` | `~/.vimrc` | Minimal Vim config |
+| `waybar` | `~/.config/waybar` | Status bar |
+| `wofi` | `~/.config/wofi` | Launcher theme |
+| `zsh` | `~/.zshrc`, `~/.zprofile` | Shell; starts Sway on tty1 login |
+
+### Neovim
+
+The Neovim config lives in its own repository, a fork of kickstart.nvim:
+[paulosergioamorim/kickstart.nvim](https://github.com/paulosergioamorim/kickstart.nvim/tree/paulosergio)
+(branch `paulosergio`).
+
+## Installation
+
+Install the dependencies:
+
+```sh
+sudo pacman -S --needed git make stow \
+    sway swayidle swaylock waybar wofi kitty kwallet \
+    grim slurp wl-clipboard brightnessctl libpulse pavucontrol \
+    zsh tmux vim neovim fzf zoxide yazi go \
+    otf-font-awesome ttf-jetbrains-mono-nerd
+```
+
+Optional: `clang` (clang-format), `ghc` (GHCi), `discord`, `pnpm` and
+[nvm](https://github.com/nvm-sh/nvm).
+
+Clone into `$HOME` (Stow links into the parent directory) and link everything:
+
+```sh
+git clone https://github.com/paulosergioamorim/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+make
+```
+
+Then get the Neovim config:
+
+```sh
+git clone -b paulosergio https://github.com/paulosergioamorim/kickstart.nvim.git ~/.config/nvim
+```
+
+Stow does not overwrite existing files, so move any conflicting ones away first.
+
+To link or unlink a single package:
+
+```sh
+stow kitty
+stow -D kitty
+```
+
+> [!NOTE]
+> The wallpaper path in `sway/.config/sway/config` and `PNPM_HOME` in
+> `zsh/.zshrc` are hardcoded to `/home/paulosergio`. Change them if your
+> username is different.
+
+## Keybindings
+
+`Super` is the Sway modifier.
+
+| Keys | Action |
+| --- | --- |
+| `Super+Enter` | Open kitty |
+| `Super+d` | Open wofi |
+| `Super+Shift+q` | Close window |
+| `Super+h/j/k/l` | Move focus |
+| `Super+Shift+h/j/k/l` | Move window |
+| `Super+r` | Resize mode |
+| `Super+p`, then `u` / `i` | Screenshot the screen to file / clipboard |
+| `Super+p`, then `o` / `p` | Screenshot a region to file / clipboard |
+
+## Shell functions
+
+- `t [dir]`: open a tmux session in `dir`, or pick a project from `~/programs` with fzf.
+- `y`: open yazi and `cd` to the last directory on exit.
+
+## License
+
+[MIT](LICENSE)
