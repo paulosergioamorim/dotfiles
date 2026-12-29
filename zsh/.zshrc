@@ -30,31 +30,14 @@ zstyle ":completion:*" list-colors "${(s.:.)LS_COLORS}"
 alias ls="ls --color=auto"
 alias ll="ls -larth --color=auto"
 alias grep="grep --color=auto"
+alias t="toca"
 
 # --- tools ---
 source <(fzf --zsh)
+source <(toca --zsh)
 eval "$(zoxide init zsh)"
 
 # --- functions ---
-# open (or resume) a tmux session for a project
-t() {
-    local dir name
-    if (( $# )); then
-        dir=${1:A}
-    else
-        dir=$(find ~/programs -mindepth 1 -maxdepth 1 -type d | fzf)
-    fi
-    [[ -d $dir ]] || return 1
-
-    name=${${dir:t}//[.:]/_}
-    if [[ -n $TMUX ]]; then
-        tmux has-session -t "=$name" 2>/dev/null || tmux new -ds "$name" -c "$dir"
-        tmux switch-client -t "=$name"
-    else
-        tmux new -As "$name" -c "$dir"
-    fi
-}
-
 # open yazi and cd to the last visited directory on exit
 y() {
     local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd

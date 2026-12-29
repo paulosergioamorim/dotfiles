@@ -64,6 +64,12 @@ git clone https://github.com/tmux-plugins/tmux-resurrect.git ~/.tmux/plugins/tmu
 git clone https://github.com/tmux-plugins/tmux-continuum.git ~/.tmux/plugins/tmux-continuum
 ```
 
+And [toca](https://github.com/paulosergioamorim/toca), used by the `t` alias:
+
+```sh
+go install github.com/paulosergioamorim/toca@latest
+```
+
 Stow does not overwrite existing files, so move any conflicting ones away first.
 
 To link or unlink a single package:
@@ -106,9 +112,9 @@ The prefix is `Ctrl+Space`.
 | `prefix`, then `r` | Reload the config |
 | `prefix`, then `Ctrl+s` / `Ctrl+r` | Save / restore sessions; also automatic, every 5 minutes and on start |
 
-## Shell functions
+## Shell aliases and functions
 
-- `t [dir]`: open a tmux session in `dir`, or pick a project from `~/programs` with fzf.
+- `t`: alias for [toca](https://github.com/paulosergioamorim/toca), which opens or resumes a tmux session for a project. Completes project names with `Tab`.
 - `y`: open yazi and `cd` to the last directory on exit.
 
 ## License
